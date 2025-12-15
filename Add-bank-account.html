@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Accounts</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link rel="stylesheet" type="text/css" href="main.css">
+  <style>
+    
+    .header {
+      background: #2196f3;
+      padding: 15px;
+      color: #fff;
+      font-size: 18px;
+      text-align: center;
+    }
+    .bank-card {
+      background: #fff;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .bank-card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .bank-card p {
+      margin: 5px 0;
+      color: #555;
+      font-size: 14px;
+    }
+    .status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .verified {
+      color: green;
+    }
+    .rejected {
+      color: red;
+    }
+    .delete-btn {
+      float: right;
+      cursor: pointer;
+      color: #2196f3;
+    }
+    .add-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 15px;
+      width: 90%;
+      text-align: center;
+      background: #2196f3;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    /* Popup form */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+    }
+    .popup-content h2 {
+      margin: 0 0 15px;
+    }
+    .popup-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .popup-content button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2196f3;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .popup-content .cancel {
+      background: #ccc;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Bank Accounts</div>
+
+  <div id="bank-list"></div>
+
+  <button class="add-btn" onclick="openPopup()">ADD NEW BANK ACCOUNT</button>
+
+  <!-- Popup Form -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>Add Bank Account</h2>
+      <input type="text" id="bankName" placeholder="Bank Name">
+      <input type="text" id="branchName" placeholder="Bank Branch Name">
+      <input type="text" id="accountNumber" placeholder="Account Number">
+      <input type="text" id="ifscCode" placeholder="IFSC Code">
+      <input type="text" id="fullName" placeholder="Full Name">
+      <button onclick="saveBank()">Save</button>
+      <button class="cancel" onclick="closePopup()">Cancel</button>
+    </div>
+  </div>
+
+
+<div class="bottom-nav">
+    <div class="active">
+      <a href="home.html"><i class="fa-solid fa-house"></i>Home</a>
+    </div>
+    <div>
+      <a href="#"><i class="fa-solid fa-share-nodes"></i>Refer</a>
+    </div>
+    <div>
+      <a href="#"><i class="fa-solid fa-receipt"></i>Loans</a>
+    </div>
+    <div>
+      <a href="profile.html"><i class="fa-solid fa-gear"></i>Profile</a>
+    </div>
+</div>
+
+  <script>
+    const popup = document.getElementById("popup");
+    const bankList = document.getElementById("bank-list");
+
+    function openPopup() {
+      popup.style.display = "flex";
+    }
+    function closePopup() {
+      popup.style.display = "none";
+    }
+
+    function saveBank() {
+      const bankName = document.getElementById("bankName").value;
+      const branchName = document.getElementById("branchName").value;
+      const accountNumber = document.getElementById("accountNumber").value;
+      const ifscCode = document.getElementById("ifscCode").value;
+      const fullName = document.getElementById("fullName").value;
+
+      if(bankName && branchName && accountNumber && ifscCode && fullName){
+        const card = document.createElement("div");
+        card.className = "bank-card";
+        card.innerHTML = `
+          <h3>${bankName} <span class="delete-btn" onclick="this.parentElement.parentElement.remove()">🗑 Delete</span></h3>
+          <p>${branchName}</p>
+          <p>A/C: xxxxxxxx${accountNumber.slice(-4)}</p>
+          <p>IFSC: ${ifscCode}</p>
+          <p>Holder: ${fullName}</p>
+          <p class="status verified">Verified</p>
+        `;
+        bankList.appendChild(card);
+        closePopup();
+      } else {
+        alert("Please fill all details.");
+      }
+    }
+  </script>
+
+</body>
+</html>

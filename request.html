@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan App UI</title>
+  <link rel="stylesheet" type="text/css" href="main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .app-container {
+      max-width: 420px;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e90ff, #4facfe);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .form-section {
+      padding: 20px;
+      width: 100%;
+    }
+    .form-section label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    #amount{
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+    }
+    .loan-details, .repayment-details {
+      padding: 20px;
+      border-top: 1px solid #eee;
+    }
+    .loan-details h3, .repayment-details h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #333;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+      font-size: 15px;
+      color: #444;
+    }
+    .btn {
+      display: block;
+      width: 90%;
+      margin: 20px auto;
+      padding: 14px;
+      text-align: center;
+      background: #1e90ff;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #0066cc;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <h2>Loan Request</h2>
+    </div>
+    <div class="form-section">
+      <label for="amount">Amount you want to borrow</label>
+      <select id="amount">
+        <option value="1000">₹1000</option>
+        <option value="2000">₹2000</option>
+        <option value="4000">₹4000</option>
+        <option value="5000">₹5000</option>
+      </select>
+
+      <label for="tenure">Tenure of your loan</label>
+      <select id="tenure">
+        <option value="6">6 Months</option>
+        <option value="12">12 Months</option>
+      </select>
+    </div>
+
+    <div class="loan-details">
+      <h3>Loan Details</h3>
+      <div class="detail-row"><span>Amount to be disbursed</span><span id="disbursed">₹0</span></div>
+      <div class="detail-row"><span>Upfront fee</span><span id="fee">₹0</span></div>
+      <div class="detail-row"><span>Total GST (18%)</span><span id="gst">₹0</span></div>
+    </div>
+
+    <div class="repayment-details">
+      <h3>Repayment Details</h3>
+      <div class="detail-row"><span>Total Payable</span><span id="repay">₹0</span></div>
+      <p style="font-size:13px; color:#777; margin-top:8px;">Note: Late charges of ₹16 per day after due date</p>
+    </div>
+
+    <button class="btn">Request Loan</button>
+  </div>
+
+<div class="bottom-nav">
+    <div class="active">
+      <a href="home.html"><i class="fa-solid fa-house"></i>Home</a>
+    </div>
+    <div>
+      <a href="#"><i class="fa-solid fa-share-nodes"></i>Refer</a>
+    </div>
+    <div>
+      <a href="#"><i class="fa-solid fa-receipt"></i>Loans</a>
+    </div>
+    <div>
+      <a href="profile.html"><i class="fa-solid fa-gear"></i>Profile</a>
+    </div>
+</div>
+
+  <script>
+    const amountEl = document.getElementById("amount");
+    const tenureEl = document.getElementById("tenure");
+    const disbursedEl = document.getElementById("disbursed");
+    const feeEl = document.getElementById("fee");
+    const gstEl = document.getElementById("gst");
+    const repayEl = document.getElementById("repay");
+
+    function updateLoanDetails() {
+      let loanAmount = parseInt(amountEl.value);
+
+      let disbursed = 0, fee = 0, gst = 0, repay = 0;
+
+      // Custom rules
+      if (loanAmount === 1000) {
+        disbursed = 927;
+        fee = loanAmount - disbursed; // 73
+        gst = (fee * 0.18).toFixed(0); // 13
+        repay = 1093;
+      } 
+      else if (loanAmount === 2000) {
+        disbursed = 1764;
+        fee = 200;
+        gst = 36;
+        repay = 2240;
+      } 
+      else if (loanAmount === 4000) {
+        disbursed = 3763;
+        fee = loanAmount - 3763; // 237
+        gst = (fee * 0.18).toFixed(0); // ~43
+        repay = 4363;
+      } 
+      else if (loanAmount === 5000) {
+        disbursed = 4764;
+        fee = 200;
+        gst = 36;
+        repay = 5600; // you can adjust this as per rule
+      }
+
+      // Tenure condition
+      if (loanAmount < 4000) {
+        tenureEl.value = "6";
+        tenureEl.options[1].disabled = true;
+      } else {
+        tenureEl.options[1].disabled = false;
+      }
+
+      // Update UI
+      disbursedEl.textContent = "₹" + disbursed;
+      feeEl.textContent = "₹" + fee;
+      gstEl.textContent = "₹" + gst;
+      repayEl.textContent = "₹" + repay;
+    }
+
+    amountEl.addEventListener("change", updateLoanDetails);
+    tenureEl.addEventListener("change", updateLoanDetails);
+
+    // Initial load
+    updateLoanDetails();
+  </script>
+</body>
+</html>
